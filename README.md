@@ -142,7 +142,7 @@ ollama launch claude --model qwen2.5-coder:7b --yes -- --permission-mode acceptE
 
 If the stronger model still only prints fake tool calls, the local model is not compatible enough for the autonomous fixing demo. Use real Claude Code with an Anthropic model for the official capstone recording, or use Ollama only for simple text prompts.
 
-## 7. Capture Agent Logs For Submission
+## 7. Capture Agent Logs 
 
 Run a fresh incident:
 
@@ -169,67 +169,3 @@ npm --workspace @sentinel/app run build
 
 All should pass.
 
-## 9. Record The Loom Video
-
-Show this flow:
-
-1. Dashboard open at `http://127.0.0.1:3000`
-2. Run chaos:
-
-   ```bash
-   node scripts/chaos-monkey.js --service notify-service --bug BUG_TYPE_4
-   npm run health
-   ```
-
-3. Dashboard shows Active Incident.
-4. Start Claude with Ollama:
-
-   ```bash
-   ollama launch claude --model qwen2.5-coder:1.5b -- --agents "$(cat docs/claude-agents.json)"
-   ```
-
-5. Paste `docs/phase-3-prompt.md`.
-6. Do not manually fix code.
-7. Show tests passing.
-8. Show dashboard moves incident to Resolved by Claude.
-9. Show:
-
-   ```bash
-   git log --oneline
-   cat docs/incident-history.log
-   ```
-
-## 10. Push To GitHub
-
-Create a GitHub repo, then run:
-
-```bash
-git remote add origin <YOUR_GITHUB_REPO_URL>
-git push -u origin main
-```
-
-## Useful Commands
-
-```bash
-npm run init-db      # initialize sentinel.db
-npm run health       # check all service health
-npm run poll         # continuously poll health
-npm run chaos        # randomly break one service
-npm run test:all     # run all service tests
-claude mcp list      # verify SQLite MCP
-```
-
-## Important Files
-
-```text
-CLAUDE.md                         Agent rules and resolution protocol
-docs/phase-3-prompt.md            Main autonomous fixing prompt
-docs/capstone-runbook.md          Detailed demo runbook
-docs/incident-history.log         Resolved incident log
-docs/post-mortem-2026-05-11.md    Post-mortem report
-docs/claude-agents.json           Subagent definitions
-scripts/chaos-monkey.js           Breaks services
-scripts/health-check.js           Detects failures
-scripts/sentinel-sqlite-mcp.js    SQLite MCP server
-sentinel.db                       Service status database
-```
