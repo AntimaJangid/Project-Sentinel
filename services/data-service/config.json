@@ -1,0 +1,27 @@
+{
+  "source": "primary-warehouse",
+  "defaultLimit": 3,
+  "records": [
+    {
+      "id": "rec-1",
+      "name": "Authentication latency",
+      "active": true
+    },
+    {
+      "id": "rec-2",
+      "name": "Queue depth",
+      "active": false
+    },
+    {
+      "id": "rec-3",
+      "name": "Notification throughput",
+      "active": true
+    },
+    {
+      "id": "rec-4",
+      "name": "Cold storage backlog",
+      "active": false
+    }
+  ]
+}
+

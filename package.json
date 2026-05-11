@@ -1,0 +1,28 @@
+{
+  "name": "sentinel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Project Sentinel autonomous incident resolution simulation.",
+  "workspaces": [
+    "app",
+    "services/*"
+  ],
+  "scripts": {
+    "chaos": "node scripts/chaos-monkey.js",
+    "dashboard": "npm --workspace @sentinel/app run dev",
+    "dashboard:clean": "rm -rf app/.next && npm --workspace @sentinel/app run dev",
+    "health": "node scripts/health-check.js",
+    "init-db": "node scripts/init-db.js",
+    "mcp:sqlite": "node scripts/sentinel-sqlite-mcp.js",
+    "poll": "node scripts/poll-status.js",
+    "test:all": "npm --workspace @sentinel/auth-service test && npm --workspace @sentinel/data-service test && npm --workspace @sentinel/notify-service test",
+    "agent": "node scripts/ollama-agent.js --model qwen2.5-coder:1.5b",
+    "agent:7b": "node scripts/ollama-agent.js --model qwen2.5-coder:7b",
+    "agent:skip-chaos": "node scripts/ollama-agent.js --skip-chaos"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "better-sqlite3": "latest",
+    "zod": "^4.4.3"
+  }
+}

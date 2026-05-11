@@ -1,0 +1,9 @@
+[2026-05-11T12:00:27.217Z] SERVICE: auth-service | BUG: BUG_TYPE_3 DEPENDENCY | FIX: restored missing config require in auth-service/index.js | STATUS: RESOLVED
+[2026-05-11T12:00:27.217Z] SERVICE: data-service | BUG: BUG_TYPE_5 LOGIC | FIX: restored processData filter to select active records | STATUS: RESOLVED
+[2026-05-11T12:21:28.696Z] SERVICE: notify-service | BUG: BUG_TYPE_1 SYNTAX | FIX: removed injected syntax token from sendAlert declaration | STATUS: RESOLVED
+[2026-05-11T12:21:28.696Z] SERVICE: notify-service | BUG: BUG_TYPE_2 RENAME | FIX: restored exported formatMessage function name and regression coverage | STATUS: RESOLVED
+[2026-05-11T12:21:28.696Z] SERVICE: notify-service | BUG: BUG_TYPE_4 JSON | FIX: removed invalid trailing comma from config.json and added JSON parse regression test | STATUS: RESOLVED
+[2026-05-11T12:40:12.336Z] SERVICE: data-service | BUG: BUG_TYPE_3 DEPENDENCY | FIX: restored missing config require and added dependency regression coverage | STATUS: RESOLVED
+[2026-05-11T12:56:16.554Z] SERVICE: notify-service | BUG: BUG_TYPE_3 DEPENDENCY | FIX: restored missing config require and added dependency regression coverage | STATUS: RESOLVED
+[2026-05-11T15:24:54.638Z] SERVICE: auth-service | BUG: LOGIC | FIX: Flipped inverted boolean literal back | STATUS: RESOLVED
+[2026-05-11T15:30:33.080Z] SERVICE: data-service | BUG: LOGIC | FIX: Flipped inverted boolean literal back | STATUS: RESOLVED

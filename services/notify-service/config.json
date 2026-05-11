@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "defaultLevel": "info",
+  "logFile": "../logs/notify.log",
+  "templates": {
+    "incident": "[{{level}}] {{service}}: {{message}}",
+    "resolved": "[resolved] {{service}} recovered"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "sentinel-sqlite": {
+      "command": "node",
+      "args": [
+        "scripts/sentinel-sqlite-mcp.js"
+      ]
+    }
+  }
+}
+

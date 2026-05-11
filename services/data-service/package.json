@@ -1,0 +1,13 @@
+{
+  "name": "@sentinel/data-service",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "test": "jest --runInBand"
+  },
+  "devDependencies": {
+    "jest": "latest"
+  }
+}
+
