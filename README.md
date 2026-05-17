@@ -94,7 +94,7 @@ npm run health
 Start Claude Code through the free local Ollama model:
 
 ```bash
-ollama launch claude --model qwen2.5-coder:1.5b -- --agents "$(cat docs/claude-agents.json)"
+ollama launch claude --model qwen2.5-coder:1.5b -- --agents "$(Get-Content docs/claude-agents.json)"
 ```
 
 Then paste the prompt from:
@@ -130,14 +130,14 @@ Small local models can struggle with Claude Code tool use. If the model only pri
 Try the short active-incident prompt first:
 
 ```bash
-ollama launch claude --model qwen2.5-coder:1.5b --yes -- --permission-mode acceptEdits --agents "$(cat docs/claude-agents.json)" -p "$(cat docs/fix-active-incident-prompt.md)" 2>&1 | tee agent-logs.txt
+ollama launch claude --model qwen2.5-coder:1.5b --yes -- --permission-mode acceptEdits --agents "$(Get-Content docs/claude-agents.json)" -p "$(cat docs/fix-active-incident-prompt.md)" 2>&1 | tee agent-logs.txt
 ```
 
 Then try a stronger local coder model:
 
 ```bash
 ollama pull qwen2.5-coder:7b
-ollama launch claude --model qwen2.5-coder:7b --yes -- --permission-mode acceptEdits --agents "$(cat docs/claude-agents.json)" -p "$(cat docs/fix-active-incident-prompt.md)" 2>&1 | tee agent-logs.txt
+ollama launch claude --model qwen2.5-coder:7b --yes -- --permission-mode acceptEdits --agents "$(Get-Content docs/claude-agents.json)" -p "$(Get-Content docs/fix-active-incident-prompt.md)" 2>&1 | tee agent-logs.txt
 ```
 
 If the stronger model still only prints fake tool calls, the local model is not compatible enough for the autonomous fixing demo. Use real Claude Code with an Anthropic model for the official capstone recording, or use Ollama only for simple text prompts.
